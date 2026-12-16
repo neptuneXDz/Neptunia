@@ -1,27 +1,22 @@
 {
   "schemaVersion": 1,
-  "id": "addon-template",
+  "id": "neptunia",
   "version": "${version}",
-  "name": "Addon Template",
-  "description": "An addon template for Meteor Client addons.",
-  "authors": [
-    "seasnail"
-  ],
+  "name": "Neptunia",
+  "description": "A collection of combat, movement, utility and visual modules for Meteor Client.",
+  "authors": ["neptuneXDz"],
   "contact": {
-    "sources": "https://github.com/MeteorDevelopment/meteor-addon-template"
+    "sources": "https://github.com/neptuneXDz/Neptunia"
   },
   "icon": "assets/template/icon.png",
   "environment": "client",
   "entrypoints": {
     "meteor": [
-      "com.example.addon.AddonTemplate"
+      "de.Jakob.navine.Addon"
     ]
   },
-  "mixins": [
-    "addon-template.mixins.json"
-  ],
   "custom": {
-    "meteor-client:color": "225,25,25",
+    "meteor-client:color": "90,120,255",
     "modmenu": {
       "parent": {
         "id": "meteor-client"
