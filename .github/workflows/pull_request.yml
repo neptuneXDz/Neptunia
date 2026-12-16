@@ -11,6 +11,13 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Restore module sources from uploaded source archive
+        run: |
+          unzip -q Neptunia-master-with-UwUSource.zip -d "$RUNNER_TEMP/neptunia"
+          cp "$RUNNER_TEMP/neptunia/Neptunia-master/src/main/java/com/example/addon/modules/"*.java src/main/java/de/Jakob/navine/modules/
+          mkdir -p src/main/java/de/Jakob/navine/util
+          cp "$RUNNER_TEMP/neptunia/Neptunia-master/src/main/java/de/Jakob/navine/util/UwUSource.java" src/main/java/de/Jakob/navine/util/
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
 
@@ -23,8 +30,8 @@ jobs:
       - name: Build with Gradle
         run: ./gradlew build
 
-      - name: Release
+      - name: Upload build artifact
         uses: actions/upload-artifact@v7
         with:
-          name: Artifacts
-          path: build/libs/
+          name: Neptunia
+          path: build/libs/*.jar
