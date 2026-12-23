@@ -1,0 +1,402 @@
+---- Minecraft Crash Report ----
+// Daisy, daisy...
+
+Time: 2026-12-23 11:23:49
+Description: Initializing game
+
+meteordevelopment.orbit.NoLambdaFactoryException: No registered lambda listener for 'orbiter.systems.combat.CombatEngine'.
+	at knot//meteordevelopment.orbit.EventBus.getLambdaFactory(EventBus.java:188)
+	at knot//meteordevelopment.orbit.EventBus.getListeners(EventBus.java:166)
+	at knot//meteordevelopment.orbit.EventBus.lambda$getListeners$2(EventBus.java:146)
+	at knot//meteordevelopment.orbit.EventBus.getListeners(EventBus.java:158)
+	at knot//meteordevelopment.orbit.EventBus.subscribe(EventBus.java:77)
+	at knot//orbiter.systems.combat.CombatEngine.init(CombatEngine.java:35)
+	at knot//com.example.addon.AddonTemplate.onInitialize(AddonTemplate.java:58)
+	at java.base/java.util.ArrayList.forEach(Unknown Source)
+	at knot//meteordevelopment.meteorclient.MeteorClient.onInitializeClient(MeteorClient.java:132)
+	at knot//net.minecraft.client.Minecraft.handler$dme01e$meteor-client$onInit(Minecraft.java:23280)
+	at knot//net.minecraft.client.Minecraft.<init>(Minecraft.java:797)
+	at java.base/java.lang.Thread.run(Unknown Source)
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- Head --
+Thread: Render thread
+Stacktrace:
+	at knot//meteordevelopment.orbit.EventBus.getLambdaFactory(EventBus.java:188)
+	at knot//meteordevelopment.orbit.EventBus.getListeners(EventBus.java:166)
+	at knot//meteordevelopment.orbit.EventBus.lambda$getListeners$2(EventBus.java:146)
+	at knot//meteordevelopment.orbit.EventBus.getListeners(EventBus.java:158)
+	at knot//meteordevelopment.orbit.EventBus.subscribe(EventBus.java:77)
+	at knot//orbiter.systems.combat.CombatEngine.init(CombatEngine.java:35)
+	at knot//com.example.addon.AddonTemplate.onInitialize(AddonTemplate.java:58)
+	at java.base/java.util.ArrayList.forEach(Unknown Source)
+	at knot//meteordevelopment.meteorclient.MeteorClient.onInitializeClient(MeteorClient.java:132)
+	at knot//net.minecraft.client.Minecraft.handler$dme01e$meteor-client$onInit(Minecraft.java:23280)
+	at knot//net.minecraft.client.Minecraft.<init>(Minecraft.java:797)
+
+-- Initialization --
+Details:
+	Modules: 
+		11322876288651410404windows-x86_64-c2me-opts-natives-math.dll
+		ADVAPI32.dll:Advanced Windows 32 Base API:10.0.26100.3624 (WinBuild.160101.0800):Microsoft Corporation
+		AVRT.dll:Multimedia Realtime Runtime:10.0.26100.1 (WinBuild.160101.0800):Microsoft Corporation
+		CFGMGR32.dll:Configuration Manager DLL:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		COMCTL32.dll:User Experience Controls Library:6.10 (WinBuild.160101.0800):Microsoft Corporation
+		CRYPT32.dll:Crypto API32:10.0.26100.6713 (WinBuild.160101.0800):Microsoft Corporation
+		CRYPTBASE.dll:Base cryptographic API DLL:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		CRYPTSP.dll:Cryptographic Service Provider API:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		CoreMessaging.dll:Microsoft CoreMessaging Dll:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		CoreUIComponents.dll:Microsoft Core UI Components Dll:10.0.26100.7019:Microsoft Corporation
+		DBGHELP.DLL:Windows Image Helper:10.0.26100.5074 (WinBuild.160101.0800):Microsoft Corporation
+		DEVOBJ.dll:Device Information Set DLL:10.0.26100.1150 (WinBuild.160101.0800):Microsoft Corporation
+		DNSAPI.dll:DNS Client API DLL:10.0.26100.1591 (WinBuild.160101.0800):Microsoft Corporation
+		DWMAPI.DLL:Microsoft Desktop Window Manager API:10.0.26100.6713 (WinBuild.160101.0800):Microsoft Corporation
+		DWrite.dll:Microsoft DirectX Typography Services:10.0.26100.1 (WinBuild.160101.0800):Microsoft Corporation
+		DXGI.DLL:DirectX Graphics Infrastructure:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		GDI32.dll:GDI Client DLL:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		GLU32.dll:OpenGL Utility Library DLL:10.0.26100.1 (WinBuild.160101.0800):Microsoft Corporation
+		IMM32.DLL:Multi-User Windows IMM32 API Client DLL:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		IPHLPAPI.DLL:IP Helper API:10.0.26100.1 (WinBuild.160101.0800):Microsoft Corporation
+		KERNEL32.DLL:Windows NT BASE API Client DLL:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		KERNELBASE.dll:Windows NT BASE API Client DLL:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		MMDevApi.dll:MMDevice API:10.0.26100.1 (WinBuild.160101.0800):Microsoft Corporation
+		MSASN1.dll:ASN.1 Runtime APIs:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		MSCTF.dll:MSCTF Server DLL:10.0.26100.6713 (WinBuild.160101.0800):Microsoft Corporation
+		MpOav.dll:IOfficeAntiVirus Module:4.18.26110.10 (f960f88f844cbd23e9ce128744bb917e71ba9a00):Microsoft Corporation
+		NSI.dll:NSI User-mode interface DLL:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		NTASN1.dll:Microsoft ASN.1 API:10.0.26100.1 (WinBuild.160101.0800):Microsoft Corporation
+		OLEAUT32.dll:OLEAUT32.DLL:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		OpenAL.dll:Main implementation library:1.25.2:
+		POWRPROF.dll:Power Profile Helper DLL:10.0.26100.6713 (WinBuild.160101.0800):Microsoft Corporation
+		PROPSYS.dll:Microsoft Property System:7.0.26100.6713 (WinBuild.160101.0800):Microsoft Corporation
+		PSAPI.DLL:Process Status Helper:10.0.26100.1 (WinBuild.160101.0800):Microsoft Corporation
+		Pdh.dll:Windows Performance Data Helper DLL:10.0.26100.1 (WinBuild.160101.0800):Microsoft Corporation
+		RPCRT4.dll:Remote Procedure Call Runtime:10.0.26100.1 (WinBuild.160101.0800):Microsoft Corporation
+		SDL3.dll:SDL:3, 4, 14, 0:
+		SETUPAPI.dll:Windows Setup API:10.0.26100.6713 (WinBuild.160101.0800):Microsoft Corporation
+		SHCORE.dll:SHCORE:10.0.26100.6713 (WinBuild.160101.0800):Microsoft Corporation
+		SHELL32.dll:Windows Shell Common Dll:10.0.26100.7171 (WinBuild.160101.0800):Microsoft Corporation
+		SspiCli.dll:Security Support Provider Interface:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		UMPDC.dll:User Mode Power Dependency Coordinator:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		USER32.dll:Multi-User Windows USER API Client DLL:10.0.26100.6713 (WinBuild.160101.0800):Microsoft Corporation
+		USERENV.dll:Userenv:10.0.26100.1 (WinBuild.160101.0800):Microsoft Corporation
+		USP10.dll:Uniscribe Unicode script processor:10.0.26100.1 (WinBuild.160101.0800):Microsoft Corporation
+		VCRUNTIME140.dll:Microsoft® C Runtime Library:14.40.33810.0:Microsoft Corporation
+		VERSION.dll:Version Checking and File Installation Libraries:10.0.26100.1150 (WinBuild.160101.0800):Microsoft Corporation
+		WINMM.dll:MCI API DLL:10.0.26100.1 (WinBuild.160101.0800):Microsoft Corporation
+		WINSTA.dll:Winstation Library:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		WINTRUST.dll:Microsoft Trust Verification APIs:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		WS2_32.dll:Windows Socket 2.0 32-Bit DLL:10.0.26100.1 (WinBuild.160101.0800):Microsoft Corporation
+		Wtsapi32.dll:Windows Remote Desktop Session Host Server SDK APIs:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		amsi.dll:Anti-Malware Scan Interface:10.0.26100.5074 (WinBuild.160101.0800):Microsoft Corporation
+		atiadlxx.dll:ADL:7.21.30.1444:Advanced Micro Devices, Inc.
+		atig6pxx.dll:atiglpxx.dll:8.14.01.6564:Advanced Micro Devices, Inc. 
+		atig6txx.dll:atigktxx.dll:8.14.01.6564:Advanced Micro Devices, Inc. 
+		atio6axx.dll:AMD OpenGL driver:8.14.11000.14761:Advanced Micro Devices, Inc.
+		bcrypt.dll:Windows Cryptographic Primitives Library:10.0.26100.1 (WinBuild.160101.0800):Microsoft Corporation
+		bcryptPrimitives.dll:Windows Cryptographic Primitives Library:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		clbcatq.dll:COM+ Configuration Catalog:2001.12.10941.16384 (WinBuild.160101.0800):Microsoft Corporation
+		combase.dll:Microsoft COM for Windows:10.0.26100.6725 (WinBuild.160101.0800):Microsoft Corporation
+		dataexchange.dll:Data exchange:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		dbgcore.DLL:Windows Core Debugging Helpers:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		directxdatabasehelper.dll:DirectXDatabaseHelper:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		dxcore.dll:DXCore:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		dxva2.dll:DirectX Video Acceleration 2.0 DLL:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		extnet.dll:Zulu Platform x64 Architecture:25.0.4.1:Azul Systems Inc.
+		fastprox.dll:WMI Custom Marshaller:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		freetype.dll:Font Rendering Library:2.15.0:The FreeType Project
+		fwpuclnt.dll:FWP/IPsec User-Mode API:10.0.26100.3915 (WinBuild.160101.0800):Microsoft Corporation
+		gdi32full.dll:GDI Client DLL:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		graphics-hook64.dll:OBS Graphics Hook:1.8.3.0:OBS Project
+		hid.dll:HID User Library:10.0.26100.6713 (WinBuild.160101.0800):Microsoft Corporation
+		instrument.dll:Zulu Platform x64 Architecture:25.0.4.1:Azul Systems Inc.
+		java.dll:Zulu Platform x64 Architecture:25.0.4.1:Azul Systems Inc.
+		javaw.exe:Zulu Platform x64 Architecture:25.0.4.1:Azul Systems Inc.
+		jemalloc.dll
+		jimage.dll:Zulu Platform x64 Architecture:25.0.4.1:Azul Systems Inc.
+		jli.dll:Zulu Platform x64 Architecture:25.0.4.1:Azul Systems Inc.
+		jna1036350170745489857.dll:JNA native library:7.0.2:Java(TM) Native Access (JNA)
+		jvm.dll:Zulu 64-Bit Server VM:25.0.4.1:Azul Systems Inc.
+		kernel.appcore.dll:AppModel API Host:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		lwjgl.dll
+		lwjgl_opengl.dll
+		lwjgl_stb.dll
+		lwjgl_vma.dll
+		management.dll:Zulu Platform x64 Architecture:25.0.4.1:Azul Systems Inc.
+		management_ext.dll:Zulu Platform x64 Architecture:25.0.4.1:Azul Systems Inc.
+		mscms.dll:Microsoft Colour Matching System DLL:10.0.26100.6713 (WinBuild.160101.0800):Microsoft Corporation
+		msvcp140.dll:Microsoft® C Runtime Library:14.40.33810.0:Microsoft Corporation
+		msvcp_win.dll:Microsoft® C Runtime Library:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		msvcrt.dll:Windows NT CRT DLL:7.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		mswsock.dll:Microsoft Windows Sockets 2.0 Service Provider:10.0.26100.1 (WinBuild.160101.0800):Microsoft Corporation
+		napinsp.dll:E-mail Naming Shim Provider:10.0.26100.1 (WinBuild.160101.0800):Microsoft Corporation
+		ncrypt.dll:Windows NCrypt Router:10.0.26100.1591 (WinBuild.160101.0800):Microsoft Corporation
+		net.dll:Zulu Platform x64 Architecture:25.0.4.1:Azul Systems Inc.
+		nio.dll:Zulu Platform x64 Architecture:25.0.4.1:Azul Systems Inc.
+		nlansp_c.dll:NLA Namespace Service Provider DLL:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		ntdll.dll:NT Layer DLL:10.0.26100.7171 (WinBuild.160101.0800):Microsoft Corporation
+		ole32.dll:Microsoft OLE for Windows:10.0.26100.6725 (WinBuild.160101.0800):Microsoft Corporation
+		opengl32.dll:OpenGL Client DLL:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		perfos.dll:Windows System Performance Objects DLL:10.0.26100.1 (WinBuild.160101.0800):Microsoft Corporation
+		perfproc.dll:Windows System Process Performance Objects DLL:10.0.26100.1 (WinBuild.160101.0800):Microsoft Corporation
+		pfclient.dll:SysMain Client:10.0.26100.4202 (WinBuild.160101.0800):Microsoft Corporation
+		profapi.dll:User Profile Basic API:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		rasadhlp.dll:Remote Access AutoDial Helper:10.0.26100.7171 (WinBuild.160101.0800):Microsoft Corporation
+		rsaenh.dll:Microsoft Enhanced Cryptographic Provider:10.0.26100.1 (WinBuild.160101.0800):Microsoft Corporation
+		sapi.dll:Speech API:5.3.30909.00 (WinBuild.160101.0800):Microsoft Corporation
+		sechost.dll:Host for SCM/SDDL/LSA Lookup APIs:10.0.26100.1 (WinBuild.160101.0800):Microsoft Corporation
+		shaderc.dll
+		shlwapi.dll:Shell Light-weight Utility Library:10.0.26100.6713 (WinBuild.160101.0800):Microsoft Corporation
+		spirv-cross.dll
+		sunmscapi.dll:Zulu Platform x64 Architecture:25.0.4.1:Azul Systems Inc.
+		syslookup.dll:Zulu Platform x64 Architecture:25.0.4.1:Azul Systems Inc.
+		textinputframework.dll:"TextInputFramework.DYNLINK":10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		twinapi.appcore.dll:twinapi.appcore:10.0.26100.1 (WinBuild.160101.0800):Microsoft Corporation
+		ucrtbase.dll:Microsoft® C Runtime Library:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		uxtheme.dll:Microsoft UxTheme Library:10.0.26100.6713 (WinBuild.160101.0800):Microsoft Corporation
+		vcruntime140_1.dll:Microsoft® C Runtime Library:14.40.33810.0:Microsoft Corporation
+		verify.dll:Zulu Platform x64 Architecture:25.0.4.1:Azul Systems Inc.
+		vulkan-1.dll:Vulkan Loader:1.3.300.0:
+		wbemcomn.dll:WMI:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		wbemprox.dll:WMI:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		wbemsvc.dll:WMI:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		win32u.dll:Win32u:10.0.26100.7171 (WinBuild.160101.0800):Microsoft Corporation
+		windows.staterepositorycore.dll:Windows StateRepository API Core:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		windows.storage.dll:Microsoft WinRT Storage API:10.0.26100.7019 (WinBuild.160101.0800):Microsoft Corporation
+		winrnr.dll:LDAP RnR Provider DLL:10.0.26100.1882 (WinBuild.160101.0800):Microsoft Corporation
+		wintypes.dll:Windows Base Types DLL:10.0.26100.6725 (WinBuild.160101.0800):Microsoft Corporation
+		wshbth.dll:Windows Sockets Helper DLL:10.0.26100.5074 (WinBuild.160101.0800):Microsoft Corporation
+		wshunix.dll:AF_UNIX Winsock2 Helper DLL:10.0.26100.1 (WinBuild.160101.0800):Microsoft Corporation
+		zip.dll:Zulu Platform x64 Architecture:25.0.4.1:Azul Systems Inc.
+Stacktrace:
+	at java.base/java.lang.Thread.run(Unknown Source)
+
+-- System Details --
+Details:
+	Minecraft Version: 26.3
+	Minecraft Version ID: 26.3
+	Operating System: Windows 11 (amd64) version 10.0
+	Java Version: 25.0.4.1, Azul Systems, Inc.
+	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode, sharing), Azul Systems, Inc.
+	Memory: 191192840 bytes (182 MiB) / 586153984 bytes (559 MiB) up to 2147483648 bytes (2048 MiB)
+	Memory (heap): init: 096MiB, used: 374MiB, committed: 559MiB, max: 2048MiB
+	Memory (non-heap): init: 007MiB, used: 207MiB, committed: 210MiB, max: 000MiB
+	CPUs: 4
+	Processor Vendor: AuthenticAMD
+	Processor Name: AMD Ryzen 3 3250U with Radeon Graphics         
+	Identifier: AuthenticAMD Family 23 Model 24 Stepping 1
+	Microarchitecture: Zen / Zen+
+	Frequency (GHz): 2.60
+	Number of physical packages: 1
+	Number of physical CPUs: 2
+	Number of logical CPUs: 4
+	Graphics card #0 name: AMD Radeon(TM) Graphics
+	Graphics card #0 vendor: Advanced Micro Devices, Inc.
+	Graphics card #0 VRAM (MiB): 2048.00
+	Graphics card #0 deviceId: VideoController1
+	Graphics card #0 versionInfo: 30.0.13044.13001
+	Memory slot #0 capacity (MiB): 4096.00
+	Memory slot #0 clockSpeed (GHz): 2.40
+	Memory slot #0 type: DDR4
+	Memory slot #1 capacity (MiB): 4096.00
+	Memory slot #1 clockSpeed (GHz): 2.67
+	Memory slot #1 type: DDR4
+	Virtual memory max (MiB): 18382.31
+	Virtual memory used (MiB): 8672.86
+	Swap memory total (MiB): 12288.00
+	Swap memory used (MiB): 782.76
+	Space in storage for jna.tmpdir (MiB): <path not set>
+	Space in storage for org.lwjgl.system.SharedLibraryExtractPath (MiB): <path not set>
+	Space in storage for io.netty.native.workdir (MiB): <path not set>
+	Space in storage for java.io.tmpdir (MiB): available: 646364.19, total: 952979.81
+	Space in storage for workdir (MiB): available: 646364.19, total: 952979.81
+	Operating System Version: Microsoft Windows 11 (Home) build 26200
+	Process Elevated: false
+	Process Loads: Uptime: 145s, user: 153s (106.07%), kernel: 11s (7.45%), total: 164s (113.52%)
+	Process Virtual Size (MiB): 473.36
+	Process Resident Size (MiB): 1127.41
+	JVM Flags: 6 total; -XX:HeapDumpPath=MojangTricksIntelDriversForPerformance_javaw.exe_minecraft.exe.heapdump -XX:StackShadowPages=32 -XX:-UseBASE64Intrinsics -XX:+UnlockDiagnosticVMOptions -Xmx2048M -XX:+PerfDisableSharedMem
+	Debug Flags: 0 total; 
+	Fabric Mods: 
+		addon-template: Mega Addon 0.1.0
+		asyncparticles: AsyncParticles 26.3.2.4
+			mixinsquared: MixinSquared 0.3.7-beta.3
+		c2me: Concurrent Chunk Management Engine 0.4.2-alpha.0.126+26.3
+			c2me-base: Concurrent Chunk Management Engine (Base) 0.4.2-alpha.0.126+26.3
+			c2me-client-uncapvd: Concurrent Chunk Management Engine (Client/Uncap View Distance) 0.4.2-alpha.0.126+26.3
+			c2me-fixes-chunkio-threading-issues: Concurrent Chunk Management Engine (Fixes/Chunk IO/Threading Issues) 0.4.2-alpha.0.126+26.3
+			c2me-fixes-general-threading-issues: Concurrent Chunk Management Engine (Fixes/General/Threading Issues) 0.4.2-alpha.0.126+26.3
+			c2me-fixes-worldgen-threading-issues: Concurrent Chunk Management Engine (Fixes/WorldGen/Threading Issues) 0.4.2-alpha.0.126+26.3
+			c2me-fixes-worldgen-vanilla-bugs: Concurrent Chunk Management Engine (Fixes/WorldGen/Vanilla Bugs) 0.4.2-alpha.0.126+26.3
+			c2me-notickvd: Concurrent Chunk Management Engine (No Tick View Distance) 0.4.2-alpha.0.126+26.3
+			c2me-opts-allocs: Concurrent Chunk Management Engine (Optimizations/Memory Allocations) 0.4.2-alpha.0.126+26.3
+			c2me-opts-chunkio: Concurrent Chunk Management Engine (Optimizations/Chunk IO) 0.4.2-alpha.0.126+26.3
+			c2me-opts-math: Concurrent Chunk Management Engine (Optimizations/Math) 0.4.2-alpha.0.126+26.3
+			c2me-opts-natives-math: Concurrent Chunk Management Engine (Optimizations/Natives Math) 0.4.2-alpha.0.126+26.3
+			c2me-opts-scheduling: Concurrent Chunk Management Engine (Optimizations/Scheduling) 0.4.2-alpha.0.126+26.3
+			c2me-opts-worldgen-general: Concurrent Chunk Management Engine (Optimizations/General WorldGen) 0.4.2-alpha.0.126+26.3
+			c2me-opts-worldgen-vanilla: Concurrent Chunk Management Engine (Optimizations/Vanilla WorldGen) 0.4.2-alpha.0.126+26.3
+			c2me-rewrites-chunk-serializer: Concurrent Chunk Management Engine (Rewrites/Chunk Serializer) 0.4.2-alpha.0.126+26.3
+			c2me-rewrites-chunk-system: Concurrent Chunk Management Engine (Rewrites/Chunk System) 0.4.2-alpha.0.126+26.3
+			c2me-rewrites-chunkio: Concurrent Chunk Management Engine (Rewrites/Chunk IO) 0.4.2-alpha.0.126+26.3
+			c2me-server-utils: Concurrent Chunk Management Engine (Server Utils) 0.4.2-alpha.0.126+26.3
+			c2me-threading-lighting: Concurrent Chunk Management Engine (Threading/Lighting) 0.4.2-alpha.0.126+26.3
+			com_github_ben-manes_caffeine_caffeine: caffeine 3.2.1
+			com_ibm_async_asyncutil: asyncutil 0.1.0
+			io_reactivex_rxjava3_rxjava: rxjava 3.1.12
+			net_objecthunter_exp4j: exp4j 0.4.8
+			org_jctools_jctools-core: jctools-core 4.0.5
+			org_reactivestreams_reactive-streams: reactive-streams 1.0.4
+		cloth-config: Cloth Config v26.3 26.3.161
+			cloth-basic-math: cloth-basic-math 0.6.1
+		continuity: Continuity 3.0.1+26.3
+		entityculling: EntityCulling 1.12.2
+			transition: TRansition 1.0.28
+			trender: TRender 1.0.17
+		fabric-api: Fabric API 0.168.0+26.3
+			fabric-advancement-api-v1: Fabric Advancement API (v1) 1.0.3+38c7a2d55d
+			fabric-api-base: Fabric API Base 2.1.0+83db0abb5d
+			fabric-api-lookup-api-v1: Fabric API Lookup API (v1) 2.0.26+3434d6d95d
+			fabric-biome-api-v1: Fabric Biome API (v1) 20.2.2+423307765d
+			fabric-block-api-v1: Fabric Block API (v1) 3.1.2+0ae6f9115d
+			fabric-block-getter-api-v2: Fabric BlockGetter API (v2) 2.0.11+ac417a8a5d
+			fabric-command-api-v2: Fabric Command API (v2) 3.1.4+fcdff87f5d
+			fabric-content-registries-v0: Fabric Content Registries (v0) 15.0.9+74ed1ea55d
+			fabric-convention-tags-v2: Fabric Convention Tags (v2) 4.10.7+187b64905d
+			fabric-crash-report-info-v1: Fabric Crash Report Info (v1) 1.0.8+fcdff87f5d
+			fabric-creative-tab-api-v1: Fabric Creative Tab API (v1) 5.0.24+fcdff87f5d
+			fabric-data-attachment-api-v1: Fabric Data Attachment API (v1) 2.2.37+af2d4d095d
+			fabric-data-generation-api-v1: Fabric Data Generation API (v1) 27.4.5+187b64905d
+			fabric-debug-api-v1: Fabric Debug API (v1) 1.0.7+5af7744b5d
+			fabric-dimensions-v1: Fabric Dimensions API (v1) 5.1.22+5af7744b5d
+			fabric-entity-events-v1: Fabric Entity Events (v1) 6.0.6+3434d6d95d
+			fabric-events-interaction-v0: Fabric Events Interaction (v0) 5.3.12+b9b88df45d
+			fabric-game-rule-api-v1: Fabric Game Rule API (v1) 4.0.12+3434d6d95d
+			fabric-item-api-v1: Fabric Item API (v1) 14.8.3+8f511c9f5d
+			fabric-key-mapping-api-v1: Fabric Key Mapping API (v1) 2.1.1+eef706a05d
+			fabric-lifecycle-events-v1: Fabric Lifecycle Events (v1) 4.1.11+ffef5f675d
+			fabric-loot-api-v3: Fabric Loot API (v3) 4.0.11+4068fd645d
+			fabric-menu-api-v1: Fabric Menu API (v1) 2.0.33+ed66f0a35d
+			fabric-message-api-v1: Fabric Message API (v1) 7.1.2+3e5b46335d
+			fabric-mod-protocol-api-v1: Fabric Mod Protocol API (v1) 1.0.1+35b73b605d
+			fabric-model-loading-api-v1: Fabric Model Loading API (v1) 8.1.3+54bb04825d
+			fabric-networking-api-v1: Fabric Networking API (v1) 6.4.3+c58129785d
+			fabric-object-builder-api-v1: Fabric Object Builder API (v1) 24.1.15+e2f63d3e5d
+			fabric-particles-v1: Fabric Particles (v1) 5.0.30+3434d6d95d
+			fabric-permission-api-v1: Fabric Permission API (v1) 1.0.10+fcdff87f5d
+			fabric-recipe-api-v1: Fabric Recipe API (v1) 10.0.14+b9b88df45d
+			fabric-registry-sync-v0: Fabric Registry Sync (v0) 8.0.7+1ca9f6365d
+			fabric-renderer-api-v1: Fabric Renderer API (v1) 17.0.21+79385d0b5d
+			fabric-renderer-indigo: Fabric Renderer - Indigo 9.1.29+b9d63e335d
+			fabric-rendering-fluids-v1: Fabric Rendering Fluids (v1) 6.0.8+3434d6d95d
+			fabric-rendering-v1: Fabric Rendering (v1) 27.3.3+934dc7515d
+			fabric-resource-conditions-api-v1: Fabric Resource Conditions API (v1) 6.2.2+fd3b1d565d
+			fabric-resource-loader-v0: Fabric Resource Loader (v0) 3.3.29+4fc5413f5d
+			fabric-resource-loader-v1: Fabric Resource Loader (v1) 3.1.2+5d24f3835d
+			fabric-screen-api-v1: Fabric Screen API (v1) 5.2.6+48607d035d
+			fabric-serialization-api-v1: Fabric Serialization API (v1) 2.0.9+bb0d41e65d
+			fabric-sound-api-v1: Fabric Sound API (v1) 2.0.8+3434d6d95d
+			fabric-tag-api-v1: Fabric Tag API (v1) 2.1.13+fcdff87f5d
+			fabric-transfer-api-v1: Fabric Transfer API (v1) 8.0.29+c8357e785d
+			fabric-transitive-access-wideners-v1: Fabric Transitive Access Wideners (v1) 8.1.18+e2f63d3e5d
+		fabric-language-kotlin: Fabric Language Kotlin 1.14.4+kotlin.2.5.0
+			org_jetbrains_kotlin_kotlin-reflect: kotlin-reflect 2.5.0
+			org_jetbrains_kotlin_kotlin-stdlib: kotlin-stdlib 2.5.0
+			org_jetbrains_kotlin_kotlin-stdlib-jdk7: kotlin-stdlib-jdk7 2.5.0
+			org_jetbrains_kotlin_kotlin-stdlib-jdk8: kotlin-stdlib-jdk8 2.5.0
+			org_jetbrains_kotlinx_atomicfu-jvm: atomicfu-jvm 0.33.0
+			org_jetbrains_kotlinx_kotlinx-coroutines-core-jvm: kotlinx-coroutines-core-jvm 1.11.0
+			org_jetbrains_kotlinx_kotlinx-coroutines-jdk8: kotlinx-coroutines-jdk8 1.11.0
+			org_jetbrains_kotlinx_kotlinx-datetime-jvm: kotlinx-datetime-jvm 0.8.0
+			org_jetbrains_kotlinx_kotlinx-io-bytestring-jvm: kotlinx-io-bytestring-jvm 0.9.3
+			org_jetbrains_kotlinx_kotlinx-io-core-jvm: kotlinx-io-core-jvm 0.9.3
+			org_jetbrains_kotlinx_kotlinx-serialization-cbor-jvm: kotlinx-serialization-cbor-jvm 1.13.0
+			org_jetbrains_kotlinx_kotlinx-serialization-core-jvm: kotlinx-serialization-core-jvm 1.13.0
+			org_jetbrains_kotlinx_kotlinx-serialization-json-jvm: kotlinx-serialization-json-jvm 1.13.0
+		fabricloader: Fabric Loader 0.20.1
+			mixinextras: MixinExtras 0.5.5
+		ferritecore: FerriteCore 9.0.0
+		gnetum: Gnetum 4.6.5+26.3-fabric
+		immediatelyfast: ImmediatelyFast 1.17.1+26.3
+		iris: Iris 1.12.3+mc26.3
+			io_github_douira_glsl-transformer: glsl-transformer 3.0.0-pre3
+			org_anarres_jcpp: jcpp 1.4.14
+			org_antlr_antlr4-runtime: antlr4-runtime 4.13.1
+		ixeris: Ixeris 4.6.11+26.3-fabric
+		java: OpenJDK 64-Bit Server VM 25
+		lithium: Lithium 0.26.6+mc26.3
+		meteor-client: Meteor Client 26.3-55
+			de_florianreuth_waybackauthlib: waybackauthlib 1.1.0
+			io_netty_netty-codec-socks: netty-codec-socks 4.2.16
+			io_netty_netty-handler-proxy: netty-handler-proxy 4.2.16
+			meteordevelopment_discord-ipc: discord-ipc 1.1
+			meteordevelopment_orbit: orbit 0.2.4
+			net_lenni0451_commons_gson: gson 1.9.2
+			net_lenni0451_commons_httpclient: httpclient 1.9.2
+			net_raphimc_minecraftauth: MinecraftAuth 5.0.2
+			org_javassist_javassist: javassist 3.28.0-GA
+			org_meteordev_starscript: starscript 0.2.5
+			org_reflections_reflections: reflections 0.10.2
+		minecraft: Minecraft 26.3
+		modernfix: ModernFix 5.27.21-build.1
+		modmenu: Mod Menu 21.0.2
+		moreculling: More Culling 1.9.2
+			conditional-mixin: conditional mixin 0.6.3
+		nochatreports: No Chat Reports 26.3-v2.21.3
+		nochatrestrictions: No Chat Restrictions Fabric-MC26.3-v1.4.0
+		obe: Optimized block entities 1.2.17
+		placeholder-api: Placeholder API 3.2.0+26.3
+		quick-pack: quick-pack 1.5.2
+		reeses-sodium-options: Reese's Sodium Options 2.2.6+mc26.3
+		resourcify: Resourcify 1.8.8
+		sodium: Sodium 0.9.3+mc26.3
+		sodium-extra: Sodium Extra 0.9.6+mc26.3
+			me_flashyreese_mods_greenlight-api: greenlight-api 0.1.0+mc26.3
+		streak-addon: TrouserStreak 1.7.0
+		yet_another_config_lib_v3: YetAnotherConfigLib 3.9.7+26.3-fabric
+			com_twelvemonkeys_common_common-image: common-image 3.12.0
+			com_twelvemonkeys_common_common-io: common-io 3.12.0
+			com_twelvemonkeys_common_common-lang: common-lang 3.12.0
+			com_twelvemonkeys_imageio_imageio-core: imageio-core 3.12.0
+			com_twelvemonkeys_imageio_imageio-metadata: imageio-metadata 3.12.0
+			com_twelvemonkeys_imageio_imageio-webp: imageio-webp 3.12.0
+			org_quiltmc_parsers_gson: gson 0.2.1
+			org_quiltmc_parsers_json: json 0.2.1
+		zconfig: ZConfig 1.0.0+26.x
+			com_electronwill_night-config_core: core 3.8.3
+			com_electronwill_night-config_toml: toml 3.8.3
+		zfastnoise: Fast Noise 1.1.3+26.3
+			zfastnoise-ocl: Fast Noise Ocl Integration 1.0.0-beta.1+26.3
+		zfastsurface: Fast Surface 1.0.1+26.3
+		zmatcomp: Material Rule Compiler 1.1.4+26.3
+		zoomify: Zoomify 2.17.1+mc26.3
+	Loaded Shaderpack: (off)
+	Launched Version: 26.3
+	Launcher name: theseus
+	Backend library: LWJGL version 3.4.3-snapshot
+	Window size: <not initialized>
+	Surface Info: <no surface>
+	SDL Platform: Windows
+	Graphics Device: AMD Radeon(TM) Graphics
+	Graphics Backend: OpenGL
+	Graphics Vendor: ATI Technologies Inc.
+	Graphics Drivers: 3.3.14761 Core Profile Forward-Compatible No Error Context 21.30.44.13 30.0.13044.13001
+	Graphics Device Extensions: GL_ARB_multi_draw_indirect, GL_ARB_buffer_storage, GL_ARB_shader_draw_parameters, GL_ARB_base_instance, GL_KHR_debug, GL_ARB_draw_indirect, GL_ARB_clip_control, GL_ARB_vertex_attrib_binding, GL_ARB_direct_state_access, GL_EXT_texture_filter_anisotropic
+	Graphics Device Type: OTHER
+	Graphics Device Features: DeviceFeatures[wireframeFillMode=true, shaderDrawParameters=true, multiDrawDirectInterleaved=false, multiDrawDirectSeparate=true, multiDrawIndirect=true, drawIndirect=true, nonZeroFirstInstance=true, persistentMapping=true]
+	GL debug messages: 
+	Is Modded: Definitely; Client brand changed to 'fabric'
+	Universe: 404
+	Type: Client
+	Locale: en_GB
+	System encoding: Cp1252
+	File encoding: UTF-8
+	CPU: 4x AMD Ryzen 3 3250U with Radeon Graphics 
+
+-- Meteor Client --
+
+Version: 26.3
+Build: 55
